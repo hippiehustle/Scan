@@ -143,12 +143,23 @@ The application uses these entities:
 - Support for all check types: status_code, message, response_url, engine-based
 - NSFW site tagging (porn, dating, erotic, webcam, etc.) with filter support
 - 137 unique site categories including forum, photo, gaming, social, etc.
-- Database tables: `osint_scans` and `osint_results` for persistent storage
-- Frontend OSINT page with username search, tag filters, NSFW toggle, progress tracking
+- Database tables: `osint_scans` (with searchType field) and `osint_results` (with resultSource, moduleData fields) for persistent storage
+- Frontend OSINT page with multi-type search (username/email/phone/name/wallet), tag filters, NSFW toggle, progress tracking
 - Scan history with ability to review previous lookups
 - Real-time progress polling during active scans
-- API endpoints: GET /api/osint/sites, GET /api/osint/sites/list, POST /api/osint/scan, GET /api/osint/scan/:id, GET /api/osint/scan/:id/results, POST /api/osint/scan/:id/cancel, GET /api/osint/scans
-- Files: server/osint/maigret-sites.json, server/osint/probe-service.ts, client/src/pages/osint-lookup.tsx
+- API endpoints: GET /api/osint/config, GET /api/osint/sites, GET /api/osint/sites/list, POST /api/osint/scan, GET /api/osint/scan/:id, GET /api/osint/scan/:id/results, POST /api/osint/scan/:id/cancel, GET /api/osint/scans
+- Files: server/osint/maigret-sites.json, server/osint/probe-service.ts, server/osint/osintindustries-service.ts, client/src/pages/osint-lookup.tsx
+
+**OSINT Industries API Integration**: Cloud-based OSINT search via osint.industries API:
+- Supports email, phone, username, name, and wallet lookups
+- Uses POST /v2/request endpoint with api-key header authentication
+- Requires OSINT_INDUSTRIES_API_KEY secret to enable
+- When configured, username searches run BOTH Maigret AND OSINT Industries in parallel
+- For non-username types (email/phone/name/wallet), only OSINT Industries is used
+- Results tagged with resultSource ("maigret" or "osint_industries") and displayed with OI badge
+- Search type selector tabs in OSINT frontend (only username shown if no API key)
+- GET /api/osint/config returns enabled status and supported search types
+- Service file: server/osint/osintindustries-service.ts
 
 **Replit Auth Integration**: Full authentication system using Replit as OpenID Connect provider:
 - Supports Google, GitHub, X, Apple, and email/password login

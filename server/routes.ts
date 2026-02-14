@@ -6,6 +6,7 @@ import { classifyImage, isImageFile, loadModel, getUnsupportedResult } from "./n
 import { classifyWithSentisight, isSentisightEnabled, setSentisightEnabled, checkSentisightAvailability } from "./sentisight";
 import { setupAuth, registerAuthRoutes } from "./replit_integrations/auth";
 import { loadSites, filterSites, getSiteStats, runProbe, type MaigretSite } from "./osint/probe-service";
+import { searchOsintIndustries, isOsintIndustriesConfigured, getApiKey } from "./osint/osintindustries-service";
 
 const upload = multer({ 
   storage: multer.memoryStorage(),
@@ -348,6 +349,15 @@ export async function registerRoutes(app: Express): Promise<void> {
 
   loadSites();
 
+  app.get("/api/osint/config", (req, res) => {
+    res.json({
+      osintIndustriesEnabled: isOsintIndustriesConfigured(),
+      supportedTypes: isOsintIndustriesConfigured()
+        ? ["username", "email", "phone", "name", "wallet"]
+        : ["username"],
+    });
+  });
+
   app.get("/api/osint/sites", (req, res) => {
     try {
       const stats = getSiteStats();
@@ -378,68 +388,128 @@ export async function registerRoutes(app: Express): Promise<void> {
   const activeScans = new Map<number, { cancel: boolean }>();
 
   app.post("/api/osint/scan", async (req, res) => {
+    let scanId: number | undefined;
     try {
-      const { username, tagFilters = [], nsfwOnly = false, siteLimit } = req.body;
-      if (!username || typeof username !== "string" || username.trim().length < 1) {
-        return res.status(400).json({ message: "Username is required" });
+      const { username, searchType = "username", tagFilters = [], nsfwOnly = false, siteLimit } = req.body;
+      const query = (username || "").trim();
+      if (!query || query.length < 1) {
+        return res.status(400).json({ message: "Search query is required" });
       }
 
-      const sites = filterSites(tagFilters, nsfwOnly, siteLimit);
-      if (sites.length === 0) {
-        return res.status(400).json({ message: "No sites match the selected filters" });
+      const validTypes = ["username", "email", "phone", "name", "wallet"];
+      if (!validTypes.includes(searchType)) {
+        return res.status(400).json({ message: `Invalid search type. Must be one of: ${validTypes.join(", ")}` });
       }
+
+      if (searchType !== "username" && !isOsintIndustriesConfigured()) {
+        return res.status(400).json({ message: "OSINT Industries API key not configured. Only username lookups are available." });
+      }
+
+      const useMaigret = searchType === "username";
+      const useOsintIndustries = isOsintIndustriesConfigured();
+
+      let maigretSites: MaigretSite[] = [];
+      if (useMaigret) {
+        maigretSites = filterSites(tagFilters, nsfwOnly, siteLimit);
+      }
+
+      const estimatedTotal = useMaigret ? maigretSites.length + (useOsintIndustries ? 50 : 0) : 50;
 
       const scan = await storage.createOsintScan({
-        username: username.trim(),
+        username: query,
+        searchType,
         status: "active",
-        totalSites: sites.length,
+        totalSites: estimatedTotal,
         checkedSites: 0,
         foundCount: 0,
         nsfwFoundCount: 0,
         tagFilters: tagFilters,
         endTime: null,
       });
+      scanId = scan.id;
 
       res.json(scan);
 
       const scanControl = { cancel: false };
       activeScans.set(scan.id, scanControl);
 
-      const BATCH_SIZE = 15;
       let checked = 0;
       let found = 0;
       let nsfwFound = 0;
 
-      for (let i = 0; i < sites.length; i += BATCH_SIZE) {
-        if (scanControl.cancel) break;
+      if (useMaigret && maigretSites.length > 0) {
+        const BATCH_SIZE = 15;
+        for (let i = 0; i < maigretSites.length; i += BATCH_SIZE) {
+          if (scanControl.cancel) break;
 
-        const batch = sites.slice(i, i + BATCH_SIZE);
-        const results = await runProbe(username.trim(), batch);
+          const batch = maigretSites.slice(i, i + BATCH_SIZE);
+          const results = await runProbe(query, batch);
 
-        for (const result of results) {
-          await storage.createOsintResult({
-            scanId: scan.id,
-            siteName: result.siteName,
-            siteUrl: result.siteUrl,
-            profileUrl: result.profileUrl,
-            status: result.status,
-            tags: result.tags,
-            isNsfw: result.isNsfw,
-            responseTime: result.responseTime,
+          for (const result of results) {
+            await storage.createOsintResult({
+              scanId: scan.id,
+              siteName: result.siteName,
+              siteUrl: result.siteUrl,
+              profileUrl: result.profileUrl,
+              status: result.status,
+              tags: result.tags,
+              isNsfw: result.isNsfw,
+              responseTime: result.responseTime,
+              resultSource: "maigret",
+            });
+
+            checked++;
+            if (result.status === "found") {
+              found++;
+              if (result.isNsfw) nsfwFound++;
+            }
+          }
+
+          await storage.updateOsintScan(scan.id, {
+            checkedSites: checked,
+            foundCount: found,
+            nsfwFoundCount: nsfwFound,
           });
+        }
+      }
 
-          checked++;
-          if (result.status === "found") {
-            found++;
-            if (result.isNsfw) nsfwFound++;
+      if (useOsintIndustries && !scanControl.cancel) {
+        const apiKey = getApiKey();
+        if (apiKey) {
+          try {
+            const oisResult = await searchOsintIndustries(apiKey, searchType, query);
+
+            for (const result of oisResult.results) {
+              await storage.createOsintResult({
+                scanId: scan.id,
+                siteName: result.siteName,
+                siteUrl: result.siteUrl,
+                profileUrl: result.profileUrl,
+                status: result.status,
+                tags: result.tags,
+                isNsfw: result.isNsfw,
+                responseTime: result.responseTime,
+                resultSource: "osint_industries",
+                moduleData: result.moduleData,
+              });
+
+              checked++;
+              if (result.status === "found") {
+                found++;
+                if (result.isNsfw) nsfwFound++;
+              }
+            }
+
+            await storage.updateOsintScan(scan.id, {
+              checkedSites: checked,
+              foundCount: found,
+              nsfwFoundCount: nsfwFound,
+              totalSites: checked,
+            });
+          } catch (err: any) {
+            console.error("OSINT Industries error:", err?.message || err);
           }
         }
-
-        await storage.updateOsintScan(scan.id, {
-          checkedSites: checked,
-          foundCount: found,
-          nsfwFoundCount: nsfwFound,
-        });
       }
 
       await storage.updateOsintScan(scan.id, {
@@ -448,18 +518,21 @@ export async function registerRoutes(app: Express): Promise<void> {
         checkedSites: checked,
         foundCount: found,
         nsfwFoundCount: nsfwFound,
+        totalSites: checked,
       });
 
       activeScans.delete(scan.id);
     } catch (error: any) {
       console.error("OSINT scan error:", error?.message || error);
-      try {
-        await storage.updateOsintScan(scan.id, {
-          status: "failed",
-          endTime: new Date(),
-        });
-        activeScans.delete(scan.id);
-      } catch {}
+      if (scanId) {
+        try {
+          await storage.updateOsintScan(scanId, {
+            status: "failed",
+            endTime: new Date(),
+          });
+          activeScans.delete(scanId);
+        } catch {}
+      }
     }
   });
 

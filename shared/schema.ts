@@ -68,6 +68,7 @@ export type InsertScanResult = z.infer<typeof insertScanResultSchema>;
 export const osintScans = pgTable("osint_scans", {
   id: serial("id").primaryKey(),
   username: text("username").notNull(),
+  searchType: text("search_type").notNull().default("username"),
   status: text("status").notNull().default("active"),
   totalSites: integer("total_sites").default(0),
   checkedSites: integer("checked_sites").default(0),
@@ -88,6 +89,8 @@ export const osintResults = pgTable("osint_results", {
   tags: text("tags").array().default([]),
   isNsfw: boolean("is_nsfw").default(false),
   responseTime: integer("response_time"),
+  resultSource: text("result_source").default("maigret"),
+  moduleData: text("module_data"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

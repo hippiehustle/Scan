@@ -26,13 +26,29 @@ import {
   ChevronDown,
   ChevronUp,
   StopCircle,
+  Mail,
+  Phone,
+  User,
+  Wallet,
+  Shield,
 } from "lucide-react";
 import type { OsintScan, OsintResult } from "@shared/schema";
 
 const NSFW_TAGS = new Set(["porn", "dating", "erotic", "webcam", "nsfw", "adult", "hentai", "xxx"]);
 
+type SearchType = "username" | "email" | "phone" | "name" | "wallet";
+
+const SEARCH_TYPE_CONFIG: Record<SearchType, { label: string; icon: any; placeholder: string }> = {
+  username: { label: "Username", icon: User, placeholder: "Enter username..." },
+  email: { label: "Email", icon: Mail, placeholder: "Enter email address..." },
+  phone: { label: "Phone", icon: Phone, placeholder: "Enter phone number..." },
+  name: { label: "Name", icon: Users, placeholder: "Enter full name..." },
+  wallet: { label: "Wallet", icon: Wallet, placeholder: "Enter wallet address..." },
+};
+
 export default function OsintLookup() {
-  const [username, setUsername] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchType, setSearchType] = useState<SearchType>("username");
   const [nsfwOnly, setNsfwOnly] = useState(false);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [activeScanId, setActiveScanId] = useState<number | null>(null);
@@ -40,6 +56,13 @@ export default function OsintLookup() {
   const [showFoundOnly, setShowFoundOnly] = useState(true);
   const [showHistory, setShowHistory] = useState(false);
   const { toast } = useToast();
+
+  const { data: osintConfig } = useQuery<{
+    osintIndustriesEnabled: boolean;
+    supportedTypes: string[];
+  }>({
+    queryKey: ["/api/osint/config"],
+  });
 
   const { data: siteStats } = useQuery<{
     totalSites: number;
@@ -84,7 +107,8 @@ export default function OsintLookup() {
   const startScan = useMutation({
     mutationFn: async () => {
       const res = await apiRequest("POST", "/api/osint/scan", {
-        username: username.trim(),
+        username: searchQuery.trim(),
+        searchType,
         tagFilters: selectedTags,
         nsfwOnly,
         siteLimit: undefined,
@@ -93,11 +117,13 @@ export default function OsintLookup() {
     },
     onSuccess: (scan: OsintScan) => {
       setActiveScanId(scan.id);
-      toast({ title: "Scan started", description: `Checking ${scan.totalSites} sites for "${scan.username}"` });
+      const typeLabel = SEARCH_TYPE_CONFIG[searchType].label.toLowerCase();
+      toast({ title: "Scan started", description: `Searching for ${typeLabel} "${scan.username}"` });
       queryClient.invalidateQueries({ queryKey: ["/api/osint/scans"] });
     },
-    onError: () => {
-      toast({ title: "Scan failed", description: "Could not start username lookup", variant: "destructive" });
+    onError: (err: any) => {
+      const message = err?.message || "Could not start lookup";
+      toast({ title: "Scan failed", description: message, variant: "destructive" });
     },
   });
 
@@ -112,8 +138,8 @@ export default function OsintLookup() {
   });
 
   const handleStartScan = () => {
-    if (!username.trim()) {
-      toast({ title: "Enter a username", variant: "destructive" });
+    if (!searchQuery.trim()) {
+      toast({ title: "Enter a search query", variant: "destructive" });
       return;
     }
     startScan.mutate();
@@ -121,7 +147,10 @@ export default function OsintLookup() {
 
   const loadPreviousScan = (scan: OsintScan) => {
     setActiveScanId(scan.id);
-    setUsername(scan.username);
+    setSearchQuery(scan.username);
+    if (scan.searchType) {
+      setSearchType(scan.searchType as SearchType);
+    }
     setShowHistory(false);
   };
 
@@ -140,6 +169,12 @@ export default function OsintLookup() {
 
   const topTags = siteStats?.tags.slice(0, 20) || [];
 
+  const showMaigretFilters = searchType === "username";
+  const supportedTypes = (osintConfig?.supportedTypes || ["username"]) as SearchType[];
+  const hasOsintIndustries = osintConfig?.osintIndustriesEnabled || false;
+
+  const currentConfig = SEARCH_TYPE_CONFIG[searchType];
+
   return (
     <div className="max-w-md mx-auto px-4 py-6 space-y-4">
       <div className="text-center space-y-2">
@@ -148,17 +183,51 @@ export default function OsintLookup() {
           <h1 className="text-xl font-bold text-gray-100">OSINT Lookup</h1>
         </div>
         <p className="text-sm text-gray-400">
-          Search {siteStats?.totalSites?.toLocaleString() || "2,600+"} websites for username profiles
+          {searchType === "username"
+            ? `Search ${siteStats?.totalSites?.toLocaleString() || "2,600+"} websites for username profiles`
+            : `Search across OSINT Intelligence databases`
+          }
         </p>
+        {hasOsintIndustries && (
+          <div className="flex items-center justify-center space-x-1">
+            <Shield className="w-3 h-3 text-matte-cyan-400" />
+            <span className="text-[10px] text-matte-cyan-400">OSINT Industries API Connected</span>
+          </div>
+        )}
       </div>
 
       <Card className="bg-charcoal-800 border-charcoal-700">
         <CardContent className="pt-4 space-y-4">
+          <div className="flex gap-1 p-1 bg-charcoal-900 rounded-lg">
+            {supportedTypes.map((type) => {
+              const config = SEARCH_TYPE_CONFIG[type];
+              const Icon = config.icon;
+              const isSelected = searchType === type;
+              return (
+                <button
+                  key={type}
+                  onClick={() => {
+                    if (!isActive) setSearchType(type);
+                  }}
+                  disabled={isActive}
+                  className={`flex-1 flex items-center justify-center gap-1 py-1.5 px-1 rounded-md text-[10px] font-medium transition-colors ${
+                    isSelected
+                      ? "bg-matte-cyan-600 text-white"
+                      : "text-gray-400 hover:text-gray-200 hover:bg-charcoal-700"
+                  } ${isActive ? "opacity-50 cursor-not-allowed" : ""}`}
+                >
+                  <Icon className="w-3 h-3" />
+                  <span className="hidden sm:inline">{config.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
           <div className="flex space-x-2">
             <Input
-              placeholder="Enter username..."
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              placeholder={currentConfig.placeholder}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && !isActive && handleStartScan()}
               className="bg-charcoal-900 border-charcoal-600 text-gray-100 placeholder-gray-500"
               disabled={isActive}
@@ -175,7 +244,7 @@ export default function OsintLookup() {
             ) : (
               <Button
                 onClick={handleStartScan}
-                disabled={startScan.isPending || !username.trim()}
+                disabled={startScan.isPending || !searchQuery.trim()}
                 className="bg-matte-cyan-600 hover:bg-matte-cyan-700 text-white shrink-0"
               >
                 {startScan.isPending ? (
@@ -187,29 +256,31 @@ export default function OsintLookup() {
             )}
           </div>
 
-          <div className="flex items-center justify-between">
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center space-x-1 text-sm text-gray-400 hover:text-gray-200 transition-colors"
-            >
-              <Filter className="w-3.5 h-3.5" />
-              <span>Filters</span>
-              {showFilters ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-            </button>
-            <div className="flex items-center space-x-2">
-              <Switch
-                id="nsfw-filter"
-                checked={nsfwOnly}
-                onCheckedChange={setNsfwOnly}
-                disabled={isActive}
-              />
-              <Label htmlFor="nsfw-filter" className="text-xs text-gray-400">
-                NSFW only ({siteStats?.nsfwSites || 0})
-              </Label>
+          {showMaigretFilters && (
+            <div className="flex items-center justify-between">
+              <button
+                onClick={() => setShowFilters(!showFilters)}
+                className="flex items-center space-x-1 text-sm text-gray-400 hover:text-gray-200 transition-colors"
+              >
+                <Filter className="w-3.5 h-3.5" />
+                <span>Filters</span>
+                {showFilters ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+              </button>
+              <div className="flex items-center space-x-2">
+                <Switch
+                  id="nsfw-filter"
+                  checked={nsfwOnly}
+                  onCheckedChange={setNsfwOnly}
+                  disabled={isActive}
+                />
+                <Label htmlFor="nsfw-filter" className="text-xs text-gray-400">
+                  NSFW only ({siteStats?.nsfwSites || 0})
+                </Label>
+              </div>
             </div>
-          </div>
+          )}
 
-          {showFilters && (
+          {showMaigretFilters && showFilters && (
             <div className="space-y-2">
               <p className="text-xs text-gray-500">Filter by category:</p>
               <div className="flex flex-wrap gap-1.5">
@@ -257,8 +328,13 @@ export default function OsintLookup() {
                   <CheckCircle2 className="w-4 h-4 text-green-400" />
                 )}
                 <span className="text-sm font-medium text-gray-200">
-                  @{activeScan.username}
+                  {activeScan.username}
                 </span>
+                {activeScan.searchType && activeScan.searchType !== "username" && (
+                  <Badge variant="outline" className="text-[9px] border-charcoal-600 text-gray-400">
+                    {activeScan.searchType}
+                  </Badge>
+                )}
               </div>
               <Badge
                 variant="outline"
@@ -352,7 +428,14 @@ export default function OsintLookup() {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-gray-200">@{scan.username}</span>
+                    <div className="flex items-center space-x-2">
+                      <span className="text-sm font-medium text-gray-200">{scan.username}</span>
+                      {scan.searchType && scan.searchType !== "username" && (
+                        <Badge variant="outline" className="text-[9px] border-charcoal-600 text-gray-400">
+                          {scan.searchType}
+                        </Badge>
+                      )}
+                    </div>
                     <Badge
                       variant="outline"
                       className={`text-[10px] ${
@@ -380,7 +463,7 @@ export default function OsintLookup() {
 
       <div className="text-center space-y-1">
         <p className="text-[10px] text-gray-600">
-          Powered by Maigret OSINT database
+          Powered by Maigret OSINT database{hasOsintIndustries ? " & OSINT Industries API" : ""}
         </p>
         <p className="text-[10px] text-gray-600">
           {siteStats?.totalSites?.toLocaleString() || "2,600+"} sites |{" "}
@@ -395,6 +478,7 @@ export default function OsintLookup() {
 function ResultItem({ result }: { result: OsintResult }) {
   const isFound = result.status === "found";
   const isError = result.status === "error" || result.status === "timeout";
+  const isOsintIndustries = result.resultSource === "osint_industries";
 
   return (
     <div
@@ -423,6 +507,9 @@ function ResultItem({ result }: { result: OsintResult }) {
             <p className="text-sm font-medium text-gray-200 truncate">{result.siteName}</p>
             {result.isNsfw && (
               <Badge className="bg-red-600/80 text-white text-[8px] px-1 py-0">NSFW</Badge>
+            )}
+            {isOsintIndustries && (
+              <Badge className="bg-purple-600/60 text-purple-200 text-[8px] px-1 py-0">OI</Badge>
             )}
           </div>
           {result.tags && result.tags.length > 0 && (
