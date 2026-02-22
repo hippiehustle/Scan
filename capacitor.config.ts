@@ -5,8 +5,10 @@ const config: CapacitorConfig = {
   appName: 'SecureScanner',
   webDir: 'dist/public',
   server: {
+    url: 'https://kaos-kaos-forge.replit.app',
     androidScheme: 'https',
     allowNavigation: ['*'],
+    cleartext: false,
   },
   android: {
     buildOptions: {
