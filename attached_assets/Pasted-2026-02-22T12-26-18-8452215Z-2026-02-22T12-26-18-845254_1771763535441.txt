@@ -1,0 +1,483 @@
+2026-02-22T12:26:18.8452215Z ---------------------------------------
+2026-02-22T12:26:18.8452541Z Accept? (y/N): All SDK package licenses accepted
+2026-02-22T12:26:18.8452744Z 
+2026-02-22T12:26:18.8453037Z [command]/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager tools
+2026-02-22T12:26:19.5238094Z Loading package information...                                                  
+2026-02-22T12:26:19.6261839Z Loading local repository...                                                     
+2026-02-22T12:26:19.6264299Z [                                       ] 3% Loading local repository...        
+2026-02-22T12:26:19.6351632Z [                                       ] 3% Fetch remote repository...         
+2026-02-22T12:26:20.0174367Z [=                                      ] 3% Fetch remote repository...         
+2026-02-22T12:26:20.0859734Z [=                                      ] 4% Fetch remote repository...         
+2026-02-22T12:26:20.1214726Z [=                                      ] 5% Fetch remote repository...         
+2026-02-22T12:26:20.1861700Z [==                                     ] 5% Fetch remote repository...         
+2026-02-22T12:26:20.2620206Z [==                                     ] 6% Fetch remote repository...         
+2026-02-22T12:26:20.3394571Z [==                                     ] 7% Fetch remote repository...         
+2026-02-22T12:26:20.3395755Z [==                                     ] 7% Computing updates...               
+2026-02-22T12:26:20.3528551Z [===                                    ] 8% Computing updates...               
+2026-02-22T12:26:20.3670215Z [===                                    ] 10% Computing updates...              
+2026-02-22T12:26:20.8677787Z [===                                    ] 10% Installing Android Emulator       
+2026-02-22T12:26:20.9953771Z [===                                    ] 10% Downloading emulator-linux_x64-147
+2026-02-22T12:26:21.2141128Z [====                                   ] 10% Downloading emulator-linux_x64-147
+2026-02-22T12:26:21.5161005Z [====                                   ] 11% Downloading emulator-linux_x64-147
+2026-02-22T12:26:21.7108215Z [====                                   ] 12% Downloading emulator-linux_x64-147
+2026-02-22T12:26:21.8317697Z [=====                                  ] 13% Downloading emulator-linux_x64-147
+2026-02-22T12:26:21.9466002Z [=====                                  ] 14% Downloading emulator-linux_x64-147
+2026-02-22T12:26:22.0313042Z [=====                                  ] 15% Downloading emulator-linux_x64-147
+2026-02-22T12:26:22.1036118Z [======                                 ] 15% Downloading emulator-linux_x64-147
+2026-02-22T12:26:22.2406205Z [======                                 ] 16% Downloading emulator-linux_x64-147
+2026-02-22T12:26:22.3728449Z [======                                 ] 17% Downloading emulator-linux_x64-147
+2026-02-22T12:26:22.5054604Z [=======                                ] 18% Downloading emulator-linux_x64-147
+2026-02-22T12:26:22.6552197Z [=======                                ] 19% Downloading emulator-linux_x64-147
+2026-02-22T12:26:22.7194263Z [=======                                ] 20% Downloading emulator-linux_x64-147
+2026-02-22T12:26:22.7965565Z [========                               ] 20% Downloading emulator-linux_x64-147
+2026-02-22T12:26:22.8843897Z [========                               ] 21% Downloading emulator-linux_x64-147
+2026-02-22T12:26:22.9615890Z [========                               ] 21% Unzipping...                      
+2026-02-22T12:26:22.9617130Z [========                               ] 21% Unzipping... emulator/            
+2026-02-22T12:26:22.9618682Z [========                               ] 21% Unzipping... emulator/resources/  
+2026-02-22T12:26:23.0128564Z [========                               ] 21% Unzipping... emulator/qsn         
+2026-02-22T12:26:23.0545815Z [========                               ] 21% Unzipping... emulator/emulator    
+2026-02-22T12:26:23.1380393Z [========                               ] 21% Unzipping... emulator/netsimd     
+2026-02-22T12:26:23.2070554Z [========                               ] 22% Unzipping... emulator/netsimd     
+2026-02-22T12:26:23.2071879Z [========                               ] 22% Unzipping... emulator/bin64/      
+2026-02-22T12:26:23.2077347Z [========                               ] 22% Unzipping... emulator/android-info
+2026-02-22T12:26:23.2078179Z [========                               ] 22% Unzipping... emulator/qemu/       
+2026-02-22T12:26:23.2098407Z [========                               ] 22% Unzipping... emulator/NOTICE.txt  
+2026-02-22T12:26:23.2259842Z [========                               ] 22% Unzipping... emulator/crashpad_han
+2026-02-22T12:26:23.2262507Z [========                               ] 22% Unzipping... emulator/source.prope
+2026-02-22T12:26:23.2739640Z [========                               ] 22% Unzipping... emulator/nimble_bridg
+2026-02-22T12:26:23.2746159Z [========                               ] 22% Unzipping... emulator/LICENSE     
+2026-02-22T12:26:23.2748406Z [========                               ] 22% Unzipping... emulator/lib/        
+2026-02-22T12:26:23.2833061Z [========                               ] 22% Unzipping... emulator/qemu-img    
+2026-02-22T12:26:23.2834246Z [========                               ] 22% Unzipping... emulator/include/    
+2026-02-22T12:26:23.2840131Z [========                               ] 22% Unzipping... emulator/NOTICE.csv  
+2026-02-22T12:26:23.2841022Z [========                               ] 22% Unzipping... emulator/lib64/      
+2026-02-22T12:26:23.3012744Z [========                               ] 22% Unzipping... emulator/emulator-che
+2026-02-22T12:26:23.3208079Z [========                               ] 22% Unzipping... emulator/crashreport 
+2026-02-22T12:26:23.3215678Z [========                               ] 22% Unzipping... emulator/mksdcard    
+2026-02-22T12:26:23.3553661Z [========                               ] 22% Unzipping... emulator/resources/To
+2026-02-22T12:26:23.3554780Z [========                               ] 22% Unzipping... emulator/resources/ma
+2026-02-22T12:26:23.3556502Z [========                               ] 22% Unzipping... emulator/resources/sk
+2026-02-22T12:26:23.3557261Z [========                               ] 22% Unzipping... emulator/resources/ma
+2026-02-22T12:26:23.3569718Z [========                               ] 22% Unzipping... emulator/resources/po
+2026-02-22T12:26:23.3649619Z [========                               ] 22% Unzipping... emulator/resources/ma
+2026-02-22T12:26:23.3722613Z [========                               ] 22% Unzipping... emulator/resources/sk
+2026-02-22T12:26:23.3737524Z [========                               ] 22% Unzipping... emulator/resources/ma
+2026-02-22T12:26:23.3772878Z [========                               ] 22% Unzipping... emulator/bin64/e2fsck
+2026-02-22T12:26:23.3809567Z [========                               ] 22% Unzipping... emulator/bin64/fsck.e
+2026-02-22T12:26:23.3832312Z [========                               ] 22% Unzipping... emulator/bin64/tune2f
+2026-02-22T12:26:23.3847454Z [========                               ] 22% Unzipping... emulator/bin64/resize
+2026-02-22T12:26:23.3871649Z [========                               ] 22% Unzipping... emulator/bin64/mkfs.e
+2026-02-22T12:26:23.4282063Z [========                               ] 22% Unzipping... emulator/qemu/linux-x
+2026-02-22T12:26:23.7839473Z [=========                              ] 23% Unzipping... emulator/qemu/linux-x
+2026-02-22T12:26:24.1162666Z [=========                              ] 24% Unzipping... emulator/qemu/linux-x
+2026-02-22T12:26:24.2780063Z [=========                              ] 25% Unzipping... emulator/qemu/linux-x
+2026-02-22T12:26:24.4518311Z [==========                             ] 25% Unzipping... emulator/qemu/linux-x
+2026-02-22T12:26:24.4520477Z [==========                             ] 25% Unzipping... emulator/lib/emulator
+2026-02-22T12:26:24.4523380Z [==========                             ] 25% Unzipping... emulator/lib/rtc_serv
+2026-02-22T12:26:24.4528353Z [==========                             ] 25% Unzipping... emulator/lib/advanced
+2026-02-22T12:26:24.4529603Z [==========                             ] 25% Unzipping... emulator/lib/cmake/  
+2026-02-22T12:26:24.4532846Z [==========                             ] 25% Unzipping... emulator/lib/emulator
+2026-02-22T12:26:24.4535526Z [==========                             ] 25% Unzipping... emulator/lib/control_
+2026-02-22T12:26:24.4541382Z [==========                             ] 25% Unzipping... emulator/lib/emulated
+2026-02-22T12:26:24.4542204Z [==========                             ] 25% Unzipping... emulator/lib/rtc_serv
+2026-02-22T12:26:24.4545986Z [==========                             ] 25% Unzipping... emulator/lib/emu-orig
+2026-02-22T12:26:24.4551127Z [==========                             ] 25% Unzipping... emulator/lib/hardware
+2026-02-22T12:26:24.4551933Z [==========                             ] 25% Unzipping... emulator/lib/pkgconfi
+2026-02-22T12:26:24.4552698Z [==========                             ] 25% Unzipping... emulator/lib/pc-bios/
+2026-02-22T12:26:24.4554618Z [==========                             ] 25% Unzipping... emulator/lib/snapshot
+2026-02-22T12:26:24.4558106Z [==========                             ] 25% Unzipping... emulator/lib/adb_serv
+2026-02-22T12:26:24.4565082Z [==========                             ] 25% Unzipping... emulator/lib/hostapd.
+2026-02-22T12:26:24.4568233Z [==========                             ] 25% Unzipping... emulator/lib/grpc_end
+2026-02-22T12:26:24.4585384Z [==========                             ] 25% Unzipping... emulator/lib/ca-bundl
+2026-02-22T12:26:24.4588825Z [==========                             ] 25% Unzipping... emulator/lib/ui_contr
+2026-02-22T12:26:24.4592711Z [==========                             ] 25% Unzipping... emulator/lib/snapshot
+2026-02-22T12:26:24.4596028Z [==========                             ] 25% Unzipping... emulator/lib/ice_conf
+2026-02-22T12:26:24.4711892Z [==========                             ] 25% Unzipping... emulator/lib/libflatb
+2026-02-22T12:26:24.4901085Z [==========                             ] 26% Unzipping... emulator/lib/libflatb
+2026-02-22T12:26:24.4910021Z [==========                             ] 26% Unzipping... emulator/lib/emulator
+2026-02-22T12:26:24.4913722Z [==========                             ] 26% Unzipping... emulator/lib/waterfal
+2026-02-22T12:26:24.4917282Z [==========                             ] 26% Unzipping... emulator/lib/emulated
+2026-02-22T12:26:24.4931370Z [==========                             ] 26% Unzipping... emulator/lib/cmake/fl
+2026-02-22T12:26:24.4933591Z [==========                             ] 26% Unzipping... emulator/lib/pkgconfi
+2026-02-22T12:26:24.5136270Z [==========                             ] 26% Unzipping... emulator/lib/pc-bios/
+2026-02-22T12:26:24.5210292Z [==========                             ] 26% Unzipping... emulator/include/flat
+2026-02-22T12:26:24.5281259Z [==========                             ] 26% Unzipping... emulator/lib64/libgli
+2026-02-22T12:26:24.5403197Z [==========                             ] 26% Unzipping... emulator/lib64/libpro
+2026-02-22T12:26:24.5403863Z [==========                             ] 26% Unzipping... emulator/lib64/qt/   
+2026-02-22T12:26:24.5799216Z [==========                             ] 26% Unzipping... emulator/lib64/liband
+2026-02-22T12:26:24.6516734Z [==========                             ] 26% Unzipping... emulator/lib64/libgfx
+2026-02-22T12:26:24.6524637Z [==========                             ] 26% Unzipping... emulator/lib64/liband
+2026-02-22T12:26:24.6525543Z [==========                             ] 26% Unzipping... emulator/lib64/vulkan
+2026-02-22T12:26:24.6526601Z [==========                             ] 26% Unzipping... emulator/lib64/gles_s
+2026-02-22T12:26:24.6530230Z [==========                             ] 26% Unzipping... emulator/lib64/libemu
+2026-02-22T12:26:24.6652707Z [==========                             ] 26% Unzipping... emulator/lib64/libpro
+2026-02-22T12:26:24.8048194Z [==========                             ] 26% Unzipping... emulator/lib64/liband
+2026-02-22T12:26:24.8065424Z [==========                             ] 26% Unzipping... emulator/lib64/libtcm
+2026-02-22T12:26:24.8069138Z [==========                             ] 26% Unzipping... emulator/lib64/libima
+2026-02-22T12:26:24.8133740Z [==========                             ] 26% Unzipping... emulator/lib64/libc++
+2026-02-22T12:26:24.8389500Z [==========                             ] 26% Unzipping... emulator/lib64/liband
+2026-02-22T12:26:24.8434168Z [==========                             ] 26% Unzipping... emulator/lib64/libabs
+2026-02-22T12:26:24.8435176Z [==========                             ] 26% Unzipping... emulator/lib64/gles_a
+2026-02-22T12:26:24.8506607Z [==========                             ] 26% Unzipping... emulator/lib64/libsha
+2026-02-22T12:26:24.8572957Z [==========                             ] 26% Unzipping... emulator/lib64/libc++
+2026-02-22T12:26:24.8575246Z [==========                             ] 26% Unzipping... emulator/lib64/qt/res
+2026-02-22T12:26:24.8578052Z [==========                             ] 26% Unzipping... emulator/lib64/qt/lib
+2026-02-22T12:26:24.8580346Z [==========                             ] 26% Unzipping... emulator/lib64/qt/tra
+2026-02-22T12:26:24.8581322Z [==========                             ] 26% Unzipping... emulator/lib64/qt/plu
+2026-02-22T12:26:24.8597005Z [==========                             ] 26% Unzipping... emulator/lib64/qt/res
+2026-02-22T12:26:24.9351510Z [==========                             ] 27% Unzipping... emulator/lib64/qt/res
+2026-02-22T12:26:25.0101680Z [==========                             ] 27% Unzipping... emulator/lib64/qt/lib
+2026-02-22T12:26:25.3750042Z [===========                            ] 28% Unzipping... emulator/lib64/qt/lib
+2026-02-22T12:26:25.7554363Z [===========                            ] 29% Unzipping... emulator/lib64/qt/lib
+2026-02-22T12:26:25.9403690Z [===========                            ] 30% Unzipping... emulator/lib64/qt/lib
+2026-02-22T12:26:26.1382883Z [============                           ] 30% Unzipping... emulator/lib64/qt/lib
+2026-02-22T12:26:26.1490000Z [============                           ] 31% Unzipping... emulator/lib64/qt/lib
+2026-02-22T12:26:26.2622516Z [============                           ] 31% Unzipping... emulator/lib64/qt/tra
+2026-02-22T12:26:26.2741099Z [============                           ] 31% Unzipping... emulator/lib64/qt/plu
+2026-02-22T12:26:26.5234429Z [============                           ] 31% Unzipping... emulator/lib64/vulkan
+2026-02-22T12:26:26.8524067Z [============                           ] 32% Unzipping... emulator/lib64/vulkan
+2026-02-22T12:26:26.9242573Z [============                           ] 32% Unzipping... emulator/lib64/gles_s
+2026-02-22T12:26:26.9827255Z [============                           ] 32% Unzipping... emulator/lib64/gles_a
+2026-02-22T12:26:27.0487017Z [=============                          ] 33% Unzipping... emulator/lib64/gles_a
+2026-02-22T12:26:27.3528336Z [=====================                  ] 55% Unzipping... emulator/lib64/gles_a
+2026-02-22T12:26:27.5029883Z [=====================                  ] 55% Installing Android SDK Tools emula
+2026-02-22T12:26:27.5135849Z [=====================                  ] 55% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:27.5464701Z [======================                 ] 55% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:27.6232725Z [======================                 ] 56% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:27.6859128Z [======================                 ] 57% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:27.7546877Z [=======================                ] 58% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:27.8131592Z [=======================                ] 59% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:27.8468603Z [=======================                ] 60% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:27.8759173Z [========================               ] 60% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:27.9385254Z [========================               ] 61% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:28.0001484Z [========================               ] 62% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:28.0667927Z [=========================              ] 63% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:28.1382594Z [=========================              ] 64% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:28.1661002Z [=========================              ] 65% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:28.2009871Z [==========================             ] 65% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:28.2493881Z [==========================             ] 66% Downloading sdk-tools-linux-433379
+2026-02-22T12:26:28.3042790Z [==========================             ] 66% Unzipping... emulator/lib64/gles_a
+2026-02-22T12:26:28.3044023Z [==========================             ] 66% Unzipping... tools/               
+2026-02-22T12:26:28.3053046Z [==========================             ] 66% Unzipping... tools/proguard/      
+2026-02-22T12:26:28.3053860Z [==========================             ] 66% Unzipping... tools/proguard/licens
+2026-02-22T12:26:28.3054683Z [==========================             ] 66% Unzipping... tools/proguard/lib/  
+2026-02-22T12:26:28.3078452Z [==========================             ] 66% Unzipping... tools/proguard/lib/pr
+2026-02-22T12:26:28.3083538Z [==========================             ] 66% Unzipping... tools/proguard/lib/re
+2026-02-22T12:26:28.3092958Z [==========================             ] 66% Unzipping... tools/proguard/lib/pr
+2026-02-22T12:26:28.3100147Z [==========================             ] 66% Unzipping... tools/proguard/ant/  
+2026-02-22T12:26:28.3101045Z [==========================             ] 66% Unzipping... tools/proguard/ant/ta
+2026-02-22T12:26:28.3101883Z [==========================             ] 66% Unzipping... tools/proguard/docs/ 
+2026-02-22T12:26:28.3102678Z [==========================             ] 66% Unzipping... tools/proguard/docs/f
+2026-02-22T12:26:28.3107615Z [==========================             ] 66% Unzipping... tools/proguard/docs/s
+2026-02-22T12:26:28.3109871Z [==========================             ] 66% Unzipping... tools/proguard/docs/d
+2026-02-22T12:26:28.3113176Z [==========================             ] 66% Unzipping... tools/proguard/docs/s
+2026-02-22T12:26:28.3115248Z [==========================             ] 66% Unzipping... tools/proguard/docs/F
+2026-02-22T12:26:28.3119751Z [==========================             ] 66% Unzipping... tools/proguard/docs/s
+2026-02-22T12:26:28.3121972Z [==========================             ] 66% Unzipping... tools/proguard/docs/l
+2026-02-22T12:26:28.3125813Z [==========================             ] 66% Unzipping... tools/proguard/docs/s
+2026-02-22T12:26:28.3130027Z [==========================             ] 66% Unzipping... tools/proguard/docs/d
+2026-02-22T12:26:28.3136264Z [==========================             ] 66% Unzipping... tools/proguard/docs/s
+2026-02-22T12:26:28.3138000Z [==========================             ] 66% Unzipping... tools/proguard/docs/r
+2026-02-22T12:26:28.3140538Z [==========================             ] 66% Unzipping... tools/proguard/docs/d
+2026-02-22T12:26:28.3142148Z [==========================             ] 66% Unzipping... tools/proguard/docs/t
+2026-02-22T12:26:28.3144736Z [==========================             ] 66% Unzipping... tools/proguard/docs/f
+2026-02-22T12:26:28.3147830Z [==========================             ] 66% Unzipping... tools/proguard/docs/s
+2026-02-22T12:26:28.3150540Z [==========================             ] 66% Unzipping... tools/proguard/docs/t
+2026-02-22T12:26:28.3153031Z [==========================             ] 66% Unzipping... tools/proguard/docs/i
+2026-02-22T12:26:28.3156298Z [==========================             ] 66% Unzipping... tools/proguard/docs/s
+2026-02-22T12:26:28.3158643Z [==========================             ] 66% Unzipping... tools/proguard/docs/m
+2026-02-22T12:26:28.3161013Z [==========================             ] 66% Unzipping... tools/proguard/docs/s
+2026-02-22T12:26:28.3163195Z [==========================             ] 66% Unzipping... tools/proguard/docs/q
+2026-02-22T12:26:28.3167404Z [==========================             ] 66% Unzipping... tools/proguard/docs/G
+2026-02-22T12:26:28.3169693Z [==========================             ] 66% Unzipping... tools/proguard/docs/t
+2026-02-22T12:26:28.3181847Z [==========================             ] 66% Unzipping... tools/proguard/docs/s
+2026-02-22T12:26:28.3223191Z [==========================             ] 66% Unzipping... tools/proguard/docs/m
+2026-02-22T12:26:28.3224498Z [==========================             ] 66% Unzipping... tools/proguard/docs/s
+2026-02-22T12:26:28.3226774Z [==========================             ] 66% Unzipping... tools/proguard/docs/G
+2026-02-22T12:26:28.3229052Z [==========================             ] 66% Unzipping... tools/proguard/docs/c
+2026-02-22T12:26:28.3233879Z [==========================             ] 66% Unzipping... tools/proguard/docs/a
+2026-02-22T12:26:28.3241755Z [==========================             ] 66% Unzipping... tools/proguard/docs/s
+2026-02-22T12:26:28.3243706Z [==========================             ] 66% Unzipping... tools/proguard/docs/d
+2026-02-22T12:26:28.3315414Z [==========================             ] 66% Unzipping... tools/proguard/exampl
+2026-02-22T12:26:28.3316260Z [==========================             ] 66% Unzipping... tools/proguard/bin/  
+2026-02-22T12:26:28.3320958Z [==========================             ] 66% Unzipping... tools/proguard/bin/pr
+2026-02-22T12:26:28.3323285Z [==========================             ] 66% Unzipping... tools/proguard/bin/re
+2026-02-22T12:26:28.3325858Z [==========================             ] 66% Unzipping... tools/proguard/README
+2026-02-22T12:26:28.3332552Z [==========================             ] 66% Unzipping... tools/proguard/progua
+2026-02-22T12:26:28.3333688Z [==========================             ] 66% Unzipping... tools/lib/           
+2026-02-22T12:26:28.3367773Z [==========================             ] 66% Unzipping... tools/lib/bcpkix-jdk1
+2026-02-22T12:26:28.3376266Z [==========================             ] 66% Unzipping... tools/lib/org-eclipse
+2026-02-22T12:26:28.3387016Z [==========================             ] 66% Unzipping... tools/lib/manifest-me
+2026-02-22T12:26:28.3393531Z [==========================             ] 66% Unzipping... tools/lib/jcommander-
+2026-02-22T12:26:28.3407290Z [==========================             ] 66% Unzipping... tools/lib/gson-2.3.ja
+2026-02-22T12:26:28.3410725Z [==========================             ] 66% Unzipping... tools/lib/ddms-26.0.0
+2026-02-22T12:26:28.3414162Z [==========================             ] 66% Unzipping... tools/lib/asm-tree-5.
+2026-02-22T12:26:28.3460736Z [==========================             ] 66% Unzipping... tools/lib/uast-26.0.0
+2026-02-22T12:26:28.3470211Z [==========================             ] 66% Unzipping... tools/lib/dexlib2-2.2
+2026-02-22T12:26:28.3511847Z [==========================             ] 67% Unzipping... tools/lib/dexlib2-2.2
+2026-02-22T12:26:28.3515536Z [==========================             ] 67% Unzipping... tools/lib/android.el 
+2026-02-22T12:26:28.3520789Z [==========================             ] 67% Unzipping... tools/lib/apkanalyzer
+2026-02-22T12:26:28.3645655Z [==========================             ] 67% Unzipping... tools/lib/guava-22.0.
+2026-02-22T12:26:28.3674471Z [==========================             ] 67% Unzipping... tools/lib/lint-api-26
+2026-02-22T12:26:28.3683109Z [==========================             ] 67% Unzipping... tools/lib/baksmali-2.
+2026-02-22T12:26:28.3686892Z [==========================             ] 67% Unzipping... tools/lib/shared.jar 
+2026-02-22T12:26:28.3691725Z [==========================             ] 67% Unzipping... tools/lib/jsr305-1.3.
+2026-02-22T12:26:28.3715336Z [==========================             ] 67% Unzipping... tools/lib/httpclient-
+2026-02-22T12:26:28.3826449Z [==========================             ] 67% Unzipping... tools/lib/ecj-4.6.1.j
+2026-02-22T12:26:28.3831358Z [==========================             ] 67% Unzipping... tools/lib/jobb-26.0.0
+2026-02-22T12:26:28.3850515Z [==========================             ] 67% Unzipping... tools/lib/jcommon-1.0
+2026-02-22T12:26:28.3855058Z [==========================             ] 67% Unzipping... tools/lib/kxml2-2.3.0
+2026-02-22T12:26:28.3918502Z [==========================             ] 67% Unzipping... tools/lib/jfreechart-
+2026-02-22T12:26:28.3929176Z [==========================             ] 67% Unzipping... tools/lib/common-26.0
+2026-02-22T12:26:28.3983282Z [==========================             ] 67% Unzipping... tools/lib/lint-checks
+2026-02-22T12:26:28.4096934Z [==========================             ] 67% Unzipping... tools/lib/kotlin-refl
+2026-02-22T12:26:28.4100708Z [==========================             ] 67% Unzipping... tools/lib/builder-mod
+2026-02-22T12:26:28.4139981Z [==========================             ] 67% Unzipping... tools/lib/sdklib-26.0
+2026-02-22T12:26:28.4145473Z [==========================             ] 67% Unzipping... tools/lib/layoutlib-a
+2026-02-22T12:26:28.4148294Z [==========================             ] 67% Unzipping... tools/lib/annotations
+2026-02-22T12:26:28.4154433Z [==========================             ] 67% Unzipping... tools/lib/fat32lib.ja
+2026-02-22T12:26:28.4158462Z [==========================             ] 67% Unzipping... tools/lib/jsr305-3.0.
+2026-02-22T12:26:28.4210069Z [==========================             ] 67% Unzipping... tools/lib/org-eclipse
+2026-02-22T12:26:28.4212747Z [==========================             ] 67% Unzipping... tools/lib/error_prone
+2026-02-22T12:26:28.4220247Z [==========================             ] 67% Unzipping... tools/lib/org-eclipse
+2026-02-22T12:26:28.4223551Z [==========================             ] 67% Unzipping... tools/lib/animal-snif
+2026-02-22T12:26:28.4257321Z [==========================             ] 67% Unzipping... tools/lib/asset-studi
+2026-02-22T12:26:28.4286226Z [===========================            ] 68% Unzipping... tools/lib/asset-studi
+2026-02-22T12:26:28.4300669Z [===========================            ] 68% Unzipping... tools/lib/repository-
+2026-02-22T12:26:28.4304111Z [===========================            ] 68% Unzipping... tools/lib/dvlib-26.0.
+2026-02-22T12:26:28.4337023Z [===========================            ] 68% Unzipping... tools/lib/jsilver-1.0
+2026-02-22T12:26:28.4342344Z [===========================            ] 68% Unzipping... tools/lib/asm-5.1.jar
+2026-02-22T12:26:28.4345152Z [===========================            ] 68% Unzipping... tools/lib/devices.xml
+2026-02-22T12:26:28.4348338Z [===========================            ] 68% Unzipping... tools/lib/asm-analysi
+2026-02-22T12:26:28.4370780Z [===========================            ] 68% Unzipping... tools/lib/hierarchyvi
+2026-02-22T12:26:28.4377909Z [===========================            ] 68% Unzipping... tools/lib/monkeyrunne
+2026-02-22T12:26:28.4383679Z [===========================            ] 68% Unzipping... tools/lib/uiautomator
+2026-02-22T12:26:28.4385437Z [===========================            ] 68% Unzipping... tools/lib/archquery-2
+2026-02-22T12:26:28.4390401Z [===========================            ] 68% Unzipping... tools/lib/chimpchat-2
+2026-02-22T12:26:28.4393024Z [===========================            ] 68% Unzipping... tools/lib/explainer.j
+2026-02-22T12:26:28.4412405Z [===========================            ] 68% Unzipping... tools/lib/ddmlib-26.0
+2026-02-22T12:26:28.4417300Z [===========================            ] 68% Unzipping... tools/lib/swtmenubar-
+2026-02-22T12:26:28.4487745Z [===========================            ] 68% Unzipping... tools/lib/osgi-4.0.0.
+2026-02-22T12:26:28.4492690Z [===========================            ] 68% Unzipping... tools/lib/x86_64/    
+2026-02-22T12:26:28.4565566Z [===========================            ] 68% Unzipping... tools/lib/x86_64/swt.
+2026-02-22T12:26:28.5000879Z [===========================            ] 68% Unzipping... tools/lib/monitor-x86
+2026-02-22T12:26:28.5840489Z [===========================            ] 69% Unzipping... tools/lib/monitor-x86
+2026-02-22T12:26:28.9692349Z [===========================            ] 70% Unzipping... tools/lib/monitor-x86
+2026-02-22T12:26:29.0679293Z [============================           ] 70% Unzipping... tools/lib/monitor-x86
+2026-02-22T12:26:29.3021504Z [============================           ] 71% Unzipping... tools/lib/monitor-x86
+2026-02-22T12:26:29.3022869Z [============================           ] 71% Unzipping... tools/lib/httpmime-4.
+2026-02-22T12:26:29.3025358Z [============================           ] 71% Unzipping... tools/lib/annotations
+2026-02-22T12:26:29.3038817Z [============================           ] 71% Unzipping... tools/lib/lint-26.0.0
+2026-02-22T12:26:29.3044919Z [============================           ] 71% Unzipping... tools/lib/apkanalyzer
+2026-02-22T12:26:29.3051147Z [============================           ] 71% Unzipping... tools/lib/binary-reso
+2026-02-22T12:26:29.3056480Z [============================           ] 71% Unzipping... tools/lib/jopt-simple
+2026-02-22T12:26:29.3062410Z [============================           ] 71% Unzipping... tools/lib/util-2.2.1.
+2026-02-22T12:26:29.3079403Z [============================           ] 71% Unzipping... tools/lib/ddmuilib-26
+2026-02-22T12:26:29.3094527Z [============================           ] 72% Unzipping... tools/lib/ddmuilib-26
+2026-02-22T12:26:29.3142980Z [============================           ] 72% Unzipping... tools/lib/sdk-common-
+2026-02-22T12:26:29.3152529Z [============================           ] 72% Unzipping... tools/lib/traceview-2
+2026-02-22T12:26:29.3165889Z [============================           ] 72% Unzipping... tools/lib/httpcore-4.
+2026-02-22T12:26:29.3173251Z [============================           ] 72% Unzipping... tools/lib/screenshot2
+2026-02-22T12:26:29.3183408Z [============================           ] 72% Unzipping... tools/lib/commons-cod
+2026-02-22T12:26:29.3186043Z [============================           ] 72% Unzipping... tools/lib/proguard-pr
+2026-02-22T12:26:29.3739726Z [============================           ] 72% Unzipping... tools/lib/jython-stan
+2026-02-22T12:26:29.3797253Z [=============================          ] 73% Unzipping... tools/lib/jython-stan
+2026-02-22T12:26:29.3800467Z [=============================          ] 73% Unzipping... tools/lib/annotations
+2026-02-22T12:26:29.3805416Z [=============================          ] 73% Unzipping... tools/lib/commons-log
+2026-02-22T12:26:29.3869585Z [=============================          ] 73% Unzipping... tools/lib/protobuf-ja
+2026-02-22T12:26:29.3874438Z [=============================          ] 73% Unzipping... tools/lib/fakeadbserv
+2026-02-22T12:26:29.4025831Z [=============================          ] 73% Unzipping... tools/lib/bcprov-jdk1
+2026-02-22T12:26:29.4026969Z [=============================          ] 73% Unzipping... tools/lib/x86/       
+2026-02-22T12:26:29.4093553Z [=============================          ] 73% Unzipping... tools/lib/x86/swt.jar
+2026-02-22T12:26:29.4137912Z [=============================          ] 73% Unzipping... tools/lib/kotlin-stdl
+2026-02-22T12:26:29.4161490Z [=============================          ] 73% Unzipping... tools/lib/commons-com
+2026-02-22T12:26:29.4197817Z [=============================          ] 73% Unzipping... tools/lib/lombok-ast-
+2026-02-22T12:26:29.4228075Z [=============================          ] 73% Unzipping... tools/lib/trove4j-201
+2026-02-22T12:26:29.4459289Z [=============================          ] 73% Unzipping... tools/lib/intellij-co
+2026-02-22T12:26:29.4608623Z [=============================          ] 74% Unzipping... tools/lib/intellij-co
+2026-02-22T12:26:29.4621139Z [=============================          ] 74% Unzipping... tools/lib/jimfs-1.1.j
+2026-02-22T12:26:29.4623369Z [=============================          ] 74% Unzipping... tools/lib/j2objc-anno
+2026-02-22T12:26:29.4629313Z [=============================          ] 74% Unzipping... tools/lib/jfreechart-
+2026-02-22T12:26:29.5088555Z [=============================          ] 74% Unzipping... tools/lib/monitor-x86
+2026-02-22T12:26:29.5498204Z [=============================          ] 75% Unzipping... tools/lib/monitor-x86
+2026-02-22T12:26:29.5864824Z [==============================         ] 75% Unzipping... tools/lib/monitor-x86
+2026-02-22T12:26:29.6706510Z [==============================         ] 76% Unzipping... tools/lib/monitor-x86
+2026-02-22T12:26:29.8100537Z [==============================         ] 77% Unzipping... tools/lib/monitor-x86
+2026-02-22T12:26:29.8105191Z [==============================         ] 77% Unzipping... tools/lib/generator.j
+2026-02-22T12:26:29.8107150Z [==============================         ] 77% Unzipping... tools/source.properti
+2026-02-22T12:26:29.8108069Z [==============================         ] 77% Unzipping... tools/bin/           
+2026-02-22T12:26:29.8110473Z [==============================         ] 77% Unzipping... tools/bin/avdmanager 
+2026-02-22T12:26:29.8113212Z [==============================         ] 77% Unzipping... tools/bin/jobb       
+2026-02-22T12:26:29.8115531Z [==============================         ] 77% Unzipping... tools/bin/uiautomator
+2026-02-22T12:26:29.8118029Z [==============================         ] 77% Unzipping... tools/bin/apkanalyzer
+2026-02-22T12:26:29.8120551Z [==============================         ] 77% Unzipping... tools/bin/monkeyrunne
+2026-02-22T12:26:29.8123705Z [==============================         ] 77% Unzipping... tools/bin/archquery  
+2026-02-22T12:26:29.8125789Z [==============================         ] 77% Unzipping... tools/bin/sdkmanager 
+2026-02-22T12:26:29.8128470Z [==============================         ] 77% Unzipping... tools/bin/lint       
+2026-02-22T12:26:29.8131252Z [==============================         ] 77% Unzipping... tools/bin/screenshot2
+2026-02-22T12:26:29.8155288Z [==============================         ] 77% Unzipping... tools/NOTICE.txt     
+2026-02-22T12:26:29.8192754Z [==============================         ] 77% Unzipping... tools/emulator       
+2026-02-22T12:26:29.8217249Z [==============================         ] 77% Unzipping... tools/emulator-check 
+2026-02-22T12:26:29.8219490Z [==============================         ] 77% Unzipping... tools/monitor        
+2026-02-22T12:26:29.8222748Z [==============================         ] 77% Unzipping... tools/android        
+2026-02-22T12:26:29.8225555Z [==============================         ] 77% Unzipping... tools/mksdcard       
+2026-02-22T12:26:29.8226343Z [==============================         ] 77% Unzipping... tools/support/       
+2026-02-22T12:26:29.8232264Z [==============================         ] 77% Unzipping... tools/support/typos-d
+2026-02-22T12:26:29.8235723Z [==============================         ] 77% Unzipping... tools/support/typos-e
+2026-02-22T12:26:29.8237200Z [==============================         ] 77% Unzipping... tools/support/annotat
+2026-02-22T12:26:29.8245550Z [==============================         ] 77% Unzipping... tools/support/typos-e
+2026-02-22T12:26:29.8249212Z [==============================         ] 77% Unzipping... tools/support/typos-t
+2026-02-22T12:26:29.8253827Z [==============================         ] 77% Unzipping... tools/support/typos-p
+2026-02-22T12:26:29.8257397Z [==============================         ] 77% Unzipping... tools/support/typos-i
+2026-02-22T12:26:29.8261484Z [==============================         ] 77% Unzipping... tools/support/typos-n
+2026-02-22T12:26:29.8264813Z [==============================         ] 77% Unzipping... tools/support/typos-h
+2026-02-22T12:26:29.8567769Z [==============================         ] 78% Unzipping... tools/support/typos-h
+2026-02-22T12:26:29.8568549Z [=======================================] 100% Unzipping... tools/support/typos-
+2026-02-22T12:26:29.8622353Z 
+2026-02-22T12:26:29.8867734Z [command]/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager platform-tools
+2026-02-22T12:26:30.5869745Z Loading package information...                                                  
+2026-02-22T12:26:30.6772454Z Loading local repository...                                                     
+2026-02-22T12:26:30.6775343Z [                                       ] 3% Loading local repository...        
+2026-02-22T12:26:30.6864799Z [                                       ] 3% Fetch remote repository...         
+2026-02-22T12:26:30.9901670Z [=                                      ] 3% Fetch remote repository...         
+2026-02-22T12:26:31.0537116Z [=                                      ] 4% Fetch remote repository...         
+2026-02-22T12:26:31.0816190Z [=                                      ] 5% Fetch remote repository...         
+2026-02-22T12:26:31.1316101Z [==                                     ] 5% Fetch remote repository...         
+2026-02-22T12:26:31.2097724Z [==                                     ] 6% Fetch remote repository...         
+2026-02-22T12:26:31.2690080Z [==                                     ] 7% Fetch remote repository...         
+2026-02-22T12:26:31.2690915Z [==                                     ] 7% Computing updates...               
+2026-02-22T12:26:31.2817726Z [===                                    ] 8% Computing updates...               
+2026-02-22T12:26:31.2873334Z [===                                    ] 10% Computing updates...              
+2026-02-22T12:26:31.2874171Z [=======================================] 100% Computing updates...             
+2026-02-22T12:26:31.2874597Z 
+2026-02-22T12:26:31.3189880Z ##[group]Run chmod +x android/gradlew
+2026-02-22T12:26:31.3190288Z [36;1mchmod +x android/gradlew[0m
+2026-02-22T12:26:31.3222942Z shell: /usr/bin/bash -e {0}
+2026-02-22T12:26:31.3223305Z env:
+2026-02-22T12:26:31.3223648Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.18-8/x64
+2026-02-22T12:26:31.3224307Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.18-8/x64
+2026-02-22T12:26:31.3224776Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-02-22T12:26:31.3225100Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-02-22T12:26:31.3225490Z ##[endgroup]
+2026-02-22T12:26:31.4095816Z ##[group]Run actions/cache@v4
+2026-02-22T12:26:31.4096084Z with:
+2026-02-22T12:26:31.4096281Z   path: ~/.gradle/caches
+~/.gradle/wrapper
+
+2026-02-22T12:26:31.4096694Z   key: gradle-89a2667adf59989a0427f39bd00bc4ea1aac2c92324a4f8479cfd6bc4ceca394
+2026-02-22T12:26:31.4097080Z   restore-keys: gradle-
+2026-02-22T12:26:31.4097289Z   enableCrossOsArchive: false
+2026-02-22T12:26:31.4097504Z   fail-on-cache-miss: false
+2026-02-22T12:26:31.4097708Z   lookup-only: false
+2026-02-22T12:26:31.4097885Z   save-always: false
+2026-02-22T12:26:31.4098063Z env:
+2026-02-22T12:26:31.4098320Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.18-8/x64
+2026-02-22T12:26:31.4098772Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.18-8/x64
+2026-02-22T12:26:31.4099597Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-02-22T12:26:31.4099875Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-02-22T12:26:31.4100128Z ##[endgroup]
+2026-02-22T12:26:31.8018746Z Cache not found for input keys: gradle-89a2667adf59989a0427f39bd00bc4ea1aac2c92324a4f8479cfd6bc4ceca394, gradle-
+2026-02-22T12:26:31.8085576Z ##[group]Run ./gradlew assembleDebug
+2026-02-22T12:26:31.8085874Z [36;1m./gradlew assembleDebug[0m
+2026-02-22T12:26:31.8118154Z shell: /usr/bin/bash -e {0}
+2026-02-22T12:26:31.8118372Z env:
+2026-02-22T12:26:31.8118656Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.18-8/x64
+2026-02-22T12:26:31.8119338Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.18-8/x64
+2026-02-22T12:26:31.8119711Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-02-22T12:26:31.8119984Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-02-22T12:26:31.8120233Z ##[endgroup]
+2026-02-22T12:26:31.9091976Z Downloading https://services.gradle.org/distributions/gradle-8.11.1-all.zip
+2026-02-22T12:26:33.6650847Z .....................10%......................20%......................30%......................40%......................50%......................60%......................70%......................80%......................90%......................100%
+2026-02-22T12:26:36.9190096Z 
+2026-02-22T12:26:36.9191226Z Welcome to Gradle 8.11.1!
+2026-02-22T12:26:36.9191852Z 
+2026-02-22T12:26:36.9197461Z Here are the highlights of this release:
+2026-02-22T12:26:36.9200227Z  - Parallel load and store for Configuration Cache
+2026-02-22T12:26:36.9209277Z  - Java compilation errors at the end of the build output
+2026-02-22T12:26:36.9215023Z  - Consolidated report for warnings and deprecations
+2026-02-22T12:26:36.9215704Z 
+2026-02-22T12:26:36.9216839Z For more details see https://docs.gradle.org/8.11.1/release-notes.html
+2026-02-22T12:26:36.9217584Z 
+2026-02-22T12:26:37.0186213Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-02-22T12:28:05.8213283Z 
+2026-02-22T12:28:05.8235571Z > Configure project :app
+2026-02-22T12:28:05.8254973Z WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+2026-02-22T12:29:05.2186576Z 
+2026-02-22T12:29:05.2194975Z > Configure project :capacitor-cordova-android-plugins
+2026-02-22T12:29:05.2205287Z WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+2026-02-22T12:29:55.7183555Z 
+2026-02-22T12:29:55.7184356Z > Task :app:preBuild UP-TO-DATE
+2026-02-22T12:29:55.7185019Z > Task :app:preDebugBuild UP-TO-DATE
+2026-02-22T12:29:55.7185841Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+2026-02-22T12:29:55.8193368Z > Task :app:javaPreCompileDebug
+2026-02-22T12:29:55.8194616Z > Task :capacitor-android:preBuild UP-TO-DATE
+2026-02-22T12:29:55.8195742Z > Task :capacitor-android:preDebugBuild UP-TO-DATE
+2026-02-22T12:29:55.8201892Z > Task :capacitor-android:writeDebugAarMetadata
+2026-02-22T12:29:55.8202896Z > Task :capacitor-cordova-android-plugins:preBuild UP-TO-DATE
+2026-02-22T12:29:55.8203996Z > Task :capacitor-cordova-android-plugins:preDebugBuild UP-TO-DATE
+2026-02-22T12:29:55.8205095Z > Task :capacitor-cordova-android-plugins:writeDebugAarMetadata
+2026-02-22T12:29:56.6193317Z > Task :app:checkDebugAarMetadata
+2026-02-22T12:29:56.6198436Z > Task :app:generateDebugResValues
+2026-02-22T12:29:56.6202879Z > Task :capacitor-android:generateDebugResValues
+2026-02-22T12:29:56.6207498Z > Task :capacitor-android:generateDebugResources
+2026-02-22T12:29:56.7185322Z > Task :capacitor-android:packageDebugResources
+2026-02-22T12:29:56.7191912Z > Task :capacitor-cordova-android-plugins:generateDebugResValues
+2026-02-22T12:29:56.7193035Z > Task :capacitor-cordova-android-plugins:generateDebugResources
+2026-02-22T12:29:56.7194119Z > Task :capacitor-cordova-android-plugins:packageDebugResources
+2026-02-22T12:29:56.8193377Z > Task :app:mapDebugSourceSetPaths
+2026-02-22T12:29:56.8194464Z > Task :app:generateDebugResources
+2026-02-22T12:29:58.1183343Z > Task :app:mergeDebugResources
+2026-02-22T12:29:58.1184080Z > Task :app:packageDebugResources
+2026-02-22T12:29:58.5184130Z > Task :app:parseDebugLocalResources
+2026-02-22T12:29:58.5185105Z > Task :app:createDebugCompatibleScreenManifests
+2026-02-22T12:29:58.5185942Z > Task :app:extractDeepLinksDebug
+2026-02-22T12:29:58.5187190Z > Task :capacitor-android:extractDeepLinksDebug
+2026-02-22T12:29:58.6201880Z > Task :capacitor-android:processDebugManifest
+2026-02-22T12:29:58.6205797Z > Task :capacitor-cordova-android-plugins:extractDeepLinksDebug
+2026-02-22T12:29:58.6207260Z > Task :capacitor-cordova-android-plugins:processDebugManifest
+2026-02-22T12:29:58.7187073Z > Task :app:processDebugMainManifest
+2026-02-22T12:29:59.0193332Z > Task :app:processDebugManifest
+2026-02-22T12:29:59.1183595Z > Task :app:processDebugManifestForPackage
+2026-02-22T12:29:59.7184224Z > Task :capacitor-android:compileDebugLibraryResources
+2026-02-22T12:29:59.7185826Z > Task :capacitor-android:parseDebugLocalResources
+2026-02-22T12:29:59.8203125Z > Task :capacitor-android:generateDebugRFile
+2026-02-22T12:29:59.8205207Z > Task :capacitor-cordova-android-plugins:compileDebugLibraryResources
+2026-02-22T12:29:59.8206379Z > Task :capacitor-cordova-android-plugins:parseDebugLocalResources
+2026-02-22T12:29:59.8207481Z > Task :capacitor-cordova-android-plugins:generateDebugRFile
+2026-02-22T12:30:00.7183639Z > Task :app:processDebugResources
+2026-02-22T12:30:00.7186033Z > Task :capacitor-android:javaPreCompileDebug
+2026-02-22T12:30:05.2193104Z 
+2026-02-22T12:30:05.2194055Z > Task :capacitor-android:compileDebugJavaWithJavac FAILED
+2026-02-22T12:30:05.2195735Z [Incubating] Problems report is available at: file:///home/runner/work/Scan/Scan/android/build/reports/problems/problems-report.html
+2026-02-22T12:30:05.2199986Z FAILURE: Build failed with an exception.
+2026-02-22T12:30:05.2207461Z 
+2026-02-22T12:30:05.2207821Z 34 actionable tasks: 34 executed
+2026-02-22T12:30:05.2209080Z * What went wrong:
+2026-02-22T12:30:05.2210206Z Execution failed for task ':capacitor-android:compileDebugJavaWithJavac'.
+2026-02-22T12:30:05.2211270Z > error: invalid source release: 21
+2026-02-22T12:30:05.2211858Z 
+2026-02-22T12:30:05.2226421Z * Try:
+2026-02-22T12:30:05.2227079Z > Run with --stacktrace option to get the stack trace.
+2026-02-22T12:30:05.2227956Z > Run with --info or --debug option to get more log output.
+2026-02-22T12:30:05.2228691Z > Run with --scan to get full insights.
+2026-02-22T12:30:05.2229559Z > Get more help at https://help.gradle.org.
+2026-02-22T12:30:05.2229925Z 
+2026-02-22T12:30:05.2230159Z BUILD FAILED in 3m 33s
+2026-02-22T12:30:05.6473902Z ##[error]Process completed with exit code 1.
+2026-02-22T12:30:05.6559737Z Post job cleanup.
+2026-02-22T12:30:05.8304989Z Post job cleanup.
+2026-02-22T12:30:05.9270550Z [command]/usr/bin/git version
+2026-02-22T12:30:05.9307874Z git version 2.52.0
+2026-02-22T12:30:05.9350192Z Temporarily overriding HOME='/home/runner/work/_temp/dc18864e-6b78-4eb9-b6be-387a41d71bcc' before making global git config changes
+2026-02-22T12:30:05.9351988Z Adding repository directory to the temporary git global config as a safe directory
+2026-02-22T12:30:05.9362174Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Scan/Scan
+2026-02-22T12:30:05.9396580Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-02-22T12:30:05.9429111Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-02-22T12:30:05.9657981Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-02-22T12:30:05.9678153Z http.https://github.com/.extraheader
+2026-02-22T12:30:05.9692594Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-02-22T12:30:05.9723717Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-02-22T12:30:05.9943369Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-02-22T12:30:05.9973820Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-02-22T12:30:06.0303967Z Cleaning up orphan processes
+2026-02-22T12:30:06.0715684Z Terminate orphan process: pid (2685) (java)

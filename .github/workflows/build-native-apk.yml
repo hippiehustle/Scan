@@ -7,6 +7,7 @@ on:
     paths:
       - 'android/**'
       - 'capacitor.config.ts'
+      - 'scripts/setup-capacitor-ci.sh'
       - '.github/workflows/build-native-apk.yml'
 
 jobs:
@@ -33,6 +34,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+
+      - name: Generate Capacitor CI files
+        run: bash scripts/setup-capacitor-ci.sh
 
       - name: Make Gradle wrapper executable
         run: chmod +x android/gradlew
