@@ -411,9 +411,7 @@ export async function registerRoutes(app: Express): Promise<void> {
   app.get("/api/osint/config", (req, res) => {
     res.json({
       osintIndustriesEnabled: isOsintIndustriesConfigured(),
-      supportedTypes: isOsintIndustriesConfigured()
-        ? ["username", "email", "phone", "name", "wallet"]
-        : ["username"],
+      supportedTypes: ["username", "email", "phone", "name", "wallet"],
     });
   });
 
@@ -460,11 +458,7 @@ export async function registerRoutes(app: Express): Promise<void> {
         return res.status(400).json({ message: `Invalid search type. Must be one of: ${validTypes.join(", ")}` });
       }
 
-      if (searchType !== "username" && !isOsintIndustriesConfigured()) {
-        return res.status(400).json({ message: "OSINT Industries API key not configured. Only username lookups are available." });
-      }
-
-      const useMaigret = searchType === "username";
+      const useMaigret = true;
       const useOsintIndustries = isOsintIndustriesConfigured();
 
       let maigretSites: MaigretSite[] = [];

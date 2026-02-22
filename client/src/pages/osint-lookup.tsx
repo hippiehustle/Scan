@@ -169,7 +169,7 @@ export default function OsintLookup() {
 
   const topTags = siteStats?.tags.slice(0, 20) || [];
 
-  const showMaigretFilters = searchType === "username";
+  const showMaigretFilters = true;
   const supportedTypes = (osintConfig?.supportedTypes || ["username"]) as SearchType[];
   const hasOsintIndustries = osintConfig?.osintIndustriesEnabled || false;
 
@@ -185,13 +185,13 @@ export default function OsintLookup() {
         <p className="text-sm text-gray-400">
           {searchType === "username"
             ? `Search ${siteStats?.totalSites?.toLocaleString() || "2,600+"} websites for username profiles`
-            : `Search across OSINT Intelligence databases`
+            : `Search ${siteStats?.totalSites?.toLocaleString() || "2,600+"} websites${hasOsintIndustries ? " + OSINT Intelligence databases" : ""}`
           }
         </p>
         {hasOsintIndustries && (
           <div className="flex items-center justify-center space-x-1">
             <Shield className="w-3 h-3 text-matte-cyan-400" />
-            <span className="text-[10px] text-matte-cyan-400">OSINT Industries API Connected</span>
+            <span className="text-[10px] text-matte-cyan-400">OSINT Industries API Connected - Enhanced Results</span>
           </div>
         )}
       </div>
