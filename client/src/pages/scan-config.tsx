@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,9 @@ import { Badge } from "@/components/ui/badge";
 import { 
   Settings, 
   Folder, 
+  FolderOpen,
   FileType, 
+  File,
   Target, 
   Sliders,
   Play,
@@ -38,6 +40,10 @@ export default function ScanConfig() {
   const [scanType, setScanType] = useState("full");
   const [targetFolders, setTargetFolders] = useState<string[]>([]);
   const [newFolder, setNewFolder] = useState("");
+  const [selectedFiles, setSelectedFiles] = useState<{ name: string; file: globalThis.File; path: string }[]>([]);
+  const [showPickerMenu, setShowPickerMenu] = useState(false);
+  const folderInputRef = useRef<HTMLInputElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [fileTypes, setFileTypes] = useState(["image", "video", "document"]);
   const [confidenceThreshold, setConfidenceThreshold] = useState([30]);
   const [autoActions, setAutoActions] = useState<string[]>([]);
@@ -71,6 +77,20 @@ export default function ScanConfig() {
           customCSS: customCSSEnabled ? customCSS : null,
         }),
       };
+
+      if (selectedFiles.length > 0) {
+        const formData = new FormData();
+        formData.append("scanConfig", JSON.stringify(scanConfig));
+        selectedFiles.forEach((sf) => {
+          formData.append("files", sf.file, sf.path);
+        });
+        const response = await fetch("/api/scan-sessions", {
+          method: "POST",
+          body: formData,
+        });
+        if (!response.ok) throw new Error("Failed to start scan");
+        return response.json();
+      }
 
       const response = await fetch("/api/scan-sessions", {
         method: "POST",
@@ -110,6 +130,76 @@ export default function ScanConfig() {
 
   const removeFolder = (folder: string) => {
     setTargetFolders(targetFolders.filter(f => f !== folder));
+  };
+
+  const handleFolderSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const folderFiles: { name: string; file: globalThis.File; path: string }[] = [];
+    const folderNames = new Set<string>();
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const relativePath = (file as any).webkitRelativePath || file.name;
+      folderFiles.push({ name: file.name, file, path: relativePath });
+      const topFolder = relativePath.split("/")[0];
+      if (topFolder) folderNames.add(topFolder);
+    }
+
+    setSelectedFiles(prev => {
+      const existingPaths = new Set(prev.map(f => f.path));
+      const newFiles = folderFiles.filter(f => !existingPaths.has(f.path));
+      return [...prev, ...newFiles];
+    });
+
+    folderNames.forEach(name => {
+      if (!targetFolders.includes(name)) {
+        setTargetFolders(prev => [...prev, name]);
+      }
+    });
+
+    toast({
+      title: "Folder selected",
+      description: `Added ${folderFiles.length} file(s) from ${folderNames.size} folder(s)`,
+    });
+
+    setShowPickerMenu(false);
+    if (folderInputRef.current) folderInputRef.current.value = "";
+  };
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const newFiles: { name: string; file: globalThis.File; path: string }[] = [];
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      newFiles.push({ name: file.name, file, path: file.name });
+    }
+
+    setSelectedFiles(prev => {
+      const existingPaths = new Set(prev.map(f => f.path));
+      const filtered = newFiles.filter(f => !existingPaths.has(f.path));
+      return [...prev, ...filtered];
+    });
+
+    toast({
+      title: "Files selected",
+      description: `Added ${newFiles.length} file(s) for scanning`,
+    });
+
+    setShowPickerMenu(false);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const removeSelectedFile = (path: string) => {
+    setSelectedFiles(prev => prev.filter(f => f.path !== path));
+  };
+
+  const clearAllSelected = () => {
+    setSelectedFiles([]);
+    setTargetFolders([]);
   };
 
   const toggleFileType = (type: string) => {
@@ -169,38 +259,155 @@ export default function ScanConfig() {
             <div className="space-y-3">
               <Label className="text-sm font-medium text-gray-200 flex items-center space-x-2">
                 <Folder className="w-4 h-4" />
-                <span>Target Folders</span>
+                <span>Target Folders & Files</span>
               </Label>
+
+              <input
+                ref={folderInputRef}
+                type="file"
+                className="hidden"
+                onChange={handleFolderSelect}
+                {...({ webkitdirectory: "", directory: "", mozdirectory: "" } as any)}
+                multiple
+              />
+              <input
+                ref={fileInputRef}
+                type="file"
+                className="hidden"
+                onChange={handleFileSelect}
+                multiple
+                accept="image/*,video/*,application/pdf,application/msword,application/zip"
+              />
+
               <div className="flex space-x-2">
                 <Input
                   value={newFolder}
                   onChange={(e) => setNewFolder(e.target.value)}
-                  placeholder="/path/to/folder"
+                  placeholder="Type a path or use picker..."
                   className="bg-charcoal-700 border-charcoal-600 text-gray-200"
                   onKeyPress={(e) => e.key === "Enter" && addFolder()}
                 />
-                <Button onClick={addFolder} size="sm" className="bg-matte-cyan-600 hover:bg-matte-cyan-700">
-                  <Plus className="w-4 h-4" />
-                </Button>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {targetFolders.map((folder) => (
-                  <Badge
-                    key={folder}
-                    className="bg-charcoal-700 text-gray-200 border border-charcoal-600 pr-1"
+                <div className="relative">
+                  <Button
+                    onClick={() => setShowPickerMenu(!showPickerMenu)}
+                    size="sm"
+                    className="bg-matte-cyan-600 hover:bg-matte-cyan-700"
                   >
-                    {folder}
-                    <Button
-                      onClick={() => removeFolder(folder)}
-                      size="sm"
-                      variant="ghost"
-                      className="p-0 h-auto ml-1 text-gray-400 hover:text-gray-200"
-                    >
-                      <X className="w-3 h-3" />
-                    </Button>
-                  </Badge>
-                ))}
+                    <Plus className="w-4 h-4" />
+                  </Button>
+                  {showPickerMenu && (
+                    <>
+                      <div
+                        className="fixed inset-0 z-40"
+                        onClick={() => setShowPickerMenu(false)}
+                      />
+                      <div className="absolute right-0 top-full mt-1 z-50 w-56 bg-charcoal-700 border border-charcoal-600 rounded-lg shadow-xl overflow-hidden">
+                        <button
+                          onClick={() => folderInputRef.current?.click()}
+                          className="w-full flex items-center space-x-3 px-4 py-3 text-left text-gray-200 hover:bg-charcoal-600 transition-colors"
+                        >
+                          <FolderOpen className="w-5 h-5 text-matte-cyan-400" />
+                          <div>
+                            <div className="text-sm font-medium">Select Folder</div>
+                            <div className="text-xs text-gray-400">Scan all files & subfolders</div>
+                          </div>
+                        </button>
+                        <div className="border-t border-charcoal-600" />
+                        <button
+                          onClick={() => fileInputRef.current?.click()}
+                          className="w-full flex items-center space-x-3 px-4 py-3 text-left text-gray-200 hover:bg-charcoal-600 transition-colors"
+                        >
+                          <File className="w-5 h-5 text-matte-cyan-400" />
+                          <div>
+                            <div className="text-sm font-medium">Select Files</div>
+                            <div className="text-xs text-gray-400">Pick individual files to scan</div>
+                          </div>
+                        </button>
+                        {newFolder.trim() && (
+                          <>
+                            <div className="border-t border-charcoal-600" />
+                            <button
+                              onClick={() => { addFolder(); setShowPickerMenu(false); }}
+                              className="w-full flex items-center space-x-3 px-4 py-3 text-left text-gray-200 hover:bg-charcoal-600 transition-colors"
+                            >
+                              <Plus className="w-5 h-5 text-matte-cyan-400" />
+                              <div>
+                                <div className="text-sm font-medium">Add Typed Path</div>
+                                <div className="text-xs text-gray-400 truncate max-w-[160px]">{newFolder.trim()}</div>
+                              </div>
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </>
+                  )}
+                </div>
               </div>
+
+              {(targetFolders.length > 0 || selectedFiles.length > 0) && (
+                <div className="space-y-2">
+                  {targetFolders.length > 0 && (
+                    <div className="space-y-1">
+                      <span className="text-xs text-gray-400 font-medium">Folders</span>
+                      <div className="flex flex-wrap gap-2">
+                        {targetFolders.map((folder) => (
+                          <Badge
+                            key={folder}
+                            className="bg-charcoal-700 text-gray-200 border border-charcoal-600 pr-1"
+                          >
+                            <FolderOpen className="w-3 h-3 mr-1 text-matte-cyan-400" />
+                            {folder}
+                            <Button
+                              onClick={() => removeFolder(folder)}
+                              size="sm"
+                              variant="ghost"
+                              className="p-0 h-auto ml-1 text-gray-400 hover:text-gray-200"
+                            >
+                              <X className="w-3 h-3" />
+                            </Button>
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {selectedFiles.length > 0 && (
+                    <div className="space-y-1">
+                      <span className="text-xs text-gray-400 font-medium">
+                        Files ({selectedFiles.length})
+                      </span>
+                      <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto">
+                        {selectedFiles.map((f) => (
+                          <Badge
+                            key={f.path}
+                            className="bg-charcoal-700 text-gray-200 border border-charcoal-600 pr-1"
+                          >
+                            <File className="w-3 h-3 mr-1 text-matte-cyan-400" />
+                            <span className="max-w-[120px] truncate">{f.name}</span>
+                            <Button
+                              onClick={() => removeSelectedFile(f.path)}
+                              size="sm"
+                              variant="ghost"
+                              className="p-0 h-auto ml-1 text-gray-400 hover:text-gray-200"
+                            >
+                              <X className="w-3 h-3" />
+                            </Button>
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <Button
+                    onClick={clearAllSelected}
+                    size="sm"
+                    variant="ghost"
+                    className="text-xs text-gray-400 hover:text-gray-200 px-2 py-1"
+                  >
+                    Clear all selections
+                  </Button>
+                </div>
+              )}
             </div>
           )}
 

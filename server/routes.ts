@@ -18,12 +18,71 @@ export async function registerRoutes(app: Express): Promise<void> {
   registerAuthRoutes(app);
 
   // Scan Sessions
-  app.post("/api/scan-sessions", async (req, res) => {
+  app.post("/api/scan-sessions", upload.array("files"), async (req, res) => {
     try {
-      const validatedData = insertScanSessionSchema.parse(req.body);
+      let scanConfig = req.body;
+      if (req.body.scanConfig) {
+        try {
+          scanConfig = JSON.parse(req.body.scanConfig);
+        } catch { /* use raw body */ }
+      }
+      const validatedData = insertScanSessionSchema.parse(scanConfig);
       const session = await storage.createScanSession(validatedData);
-      res.json(session);
+
+      const uploadedFiles = (req as any).files as Array<{ originalname: string; filename?: string; buffer: Buffer; mimetype: string }> | undefined;
+      if (uploadedFiles && uploadedFiles.length > 0) {
+        const totalFiles = uploadedFiles.length;
+        await storage.updateScanSession(session.id, { totalFiles, status: "active" });
+
+        let processedFiles = 0;
+        let nsfwFound = 0;
+        for (const file of uploadedFiles) {
+          const filename = file.originalname || file.filename || "unknown";
+          const fileExt = filename.split(".").pop()?.toLowerCase() || "";
+          const isImage = isImageFile(file.mimetype);
+
+          let isNsfw = false;
+          let confidence = 0;
+
+          if (isImage && file.buffer && file.buffer.length > 0) {
+            try {
+              const result = await classifyImage(file.buffer, scanConfig.confidenceThreshold || 0.3);
+              confidence = result.confidence;
+              isNsfw = result.isNsfw;
+            } catch (err) {
+              console.error(`Error classifying ${filename}:`, err);
+            }
+          }
+
+          if (isNsfw) nsfwFound++;
+          processedFiles++;
+
+          await storage.createScanResult({
+            sessionId: session.id,
+            filename,
+            filepath: file.originalname || filename,
+            fileType: fileExt,
+            isNsfw,
+            confidence,
+          });
+
+          if (processedFiles % 5 === 0 || processedFiles === totalFiles) {
+            await storage.updateScanSession(session.id, { processedFiles, nsfwFound });
+          }
+        }
+
+        await storage.updateScanSession(session.id, {
+          processedFiles,
+          nsfwFound,
+          status: "completed",
+          endTime: new Date(),
+        });
+      }
+
+      const updatedSession = await storage.getScanSession(session.id);
+      res.json(updatedSession || session);
     } catch (error) {
+      console.error("Scan session error:", error);
       res.status(400).json({ message: "Invalid session data" });
     }
   });
